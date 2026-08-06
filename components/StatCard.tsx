@@ -1,0 +1,1 @@
+export default function StatCard({label,value,trend}:{label:string;value:string|number;trend?:string}){return <div className="card stat"><span>{label}</span><strong>{value}</strong>{trend&&<small>{trend}</small>}</div>}

@@ -1,0 +1,1 @@
+export default function Topbar({title,subtitle}:{title:string;subtitle?:string}){return <div className="topbar"><div><h1>{title}</h1>{subtitle&&<p>{subtitle}</p>}</div><div className="top-actions"><button className="icon-btn">⌕</button><button className="icon-btn">●</button><div className="avatar">MS</div></div></div>}

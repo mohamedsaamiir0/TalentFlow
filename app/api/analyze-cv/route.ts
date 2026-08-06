@@ -1,0 +1,3 @@
+import { NextResponse } from "next/server";
+const skills=["Python","JavaScript","TypeScript","React","Next.js","Node.js","SQL","Power BI","Excel","Figma","Docker","Machine Learning","NLP","Recruitment","SEO"];
+export async function POST(req:Request){const {text=""}=await req.json();const found=skills.filter(s=>text.toLowerCase().includes(s.toLowerCase()));const years=[...text.matchAll(/(\d+)\s*(?:سنوات|سنين|years?)/gi)].map((m:any)=>Number(m[1]));return NextResponse.json({skills:found,experienceYears:years.length?Math.max(...years):0,degree:/ماجستير|master/i.test(text)?"ماجستير":/بكالوريوس|bachelor/i.test(text)?"بكالوريوس":"غير محدد",provider:process.env.AI_PROVIDER||"mock"});}
